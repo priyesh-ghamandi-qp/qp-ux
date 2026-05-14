@@ -8,6 +8,7 @@ import { format } from 'date-fns';
 import { useWuShowToast } from '@npm-questionpro/wick-ui-lib';
 import { StudyWorkspaceTabs } from '@/components/idi-studies/StudyWorkspaceTabs';
 import { EmptyState } from '@/components/ui/EmptyState';
+import { PageHeader } from '@/components/ui/PageHeader';
 import { MOCK_IDI_STUDIES } from '@/data/mock-idi-studies';
 import {
   MOCK_MODERATED_WORKSPACE_SESSIONS,
@@ -80,12 +81,20 @@ function SessionNavItem({
     <button
       type="button"
       onClick={onSelect}
-      className={`w-full rounded-lg border px-3 py-2.5 text-left transition ${
-        active ? 'border-blue-100 bg-blue-50/70' : 'border-transparent hover:border-gray-100 hover:bg-gray-50'
-      }`}
+      className={`w-full rounded-lg border px-3 py-2.5 text-left transition`}
     >
-      <div className="flex items-center gap-3">
-        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-100 text-[11px] font-semibold text-gray-500">
+      <div
+        className={`my-1 flex items-center gap-3 rounded-lg border p-3 transition ${
+          active
+            ? 'border-blue-600 bg-blue-50 text-blue-950 shadow-sm ring-2 ring-blue-100'
+            : 'border-transparent bg-white hover:border-gray-100 hover:bg-gray-50'
+        }`}
+      >
+        <span
+          className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold ${
+            active ? 'bg-blue-600 text-white' : 'bg-gray-100 text-gray-500'
+          }`}
+        >
           {getInitials(session.participantName)}
         </span>
         <div className="min-w-0 flex-1">
@@ -108,7 +117,7 @@ function SessionNavItem({
 function getNavigatorGroups(sessions: ModeratedWorkspaceSession[]) {
   return [
     {
-      label: 'Processing',
+      label: 'In Progress',
       sessions: sessions.filter((session) => session.status === 'processing' || session.recordingStatus === 'uploading'),
     },
     {
@@ -141,7 +150,7 @@ function SessionNavigator({
   const groupedSessions = getNavigatorGroups(sessions);
 
   return (
-    <aside className="flex min-h-[calc(100vh-154px)] flex-col border-r border-gray-200 bg-white">
+    <aside className="flex min-h-[calc(100vh-194px)] flex-col border-r border-gray-200">
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3">
         <div>
           <h2 className="text-sm font-semibold text-gray-950">Sessions</h2>
@@ -231,7 +240,7 @@ function CenterWorkspace({
   onMarkComplete: () => void;
 }) {
   return (
-    <main className="min-h-[calc(100vh-154px)] overflow-y-auto bg-white px-8 py-7">
+    <main className="min-h-[calc(100vh-194px)] overflow-y-auto bg-white px-8 py-7">
       <div className="mx-auto max-w-5xl">
         <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -403,7 +412,7 @@ function ContextRail({
   onAddNote: () => void;
 }) {
   return (
-    <aside className="flex min-h-[calc(100vh-154px)] flex-col border-l border-gray-200 bg-white">
+    <aside className="flex min-h-[calc(100vh-194px)] flex-col border-l border-gray-200 bg-white">
       <div className="border-b border-gray-100 px-5 py-4">
         <div className="rounded-lg bg-gray-100 p-1">
           <div className="grid grid-cols-4 gap-1">
@@ -561,30 +570,29 @@ export default function ModeratedStudySessionsPage() {
 
   return (
     <div className="min-h-screen bg-gray-50">
-      <header className="border-b border-gray-200 bg-white px-6 py-4">
-        <div className="grid gap-4 lg:grid-cols-[minmax(260px,1fr)_auto_minmax(260px,1fr)] lg:items-end">
-          <div>
-            <Link href={`/idi-studies/${study.id}`} className="mb-3 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
-              <span className="wm-arrow-back text-base" /> Back to overview
-            </Link>
-            <h1 className="text-xl font-semibold text-gray-950">{study.title}</h1>
-            <p className="mt-1 text-sm text-gray-500">Moderated research workspace</p>
-          </div>
-          <div className="justify-self-start lg:justify-self-center">
-            <StudyWorkspaceTabs studyId={study.id} activeTab="sessions" />
-          </div>
-          <div className="flex flex-wrap gap-2 lg:justify-self-end">
+      <div className="px-6 pt-6">
+        <Link href={`/idi-studies/${study.id}`} className="mb-4 inline-flex items-center gap-1 text-sm text-gray-500 hover:text-gray-700">
+          <span className="wm-arrow-back text-base" /> Back to overview
+        </Link>
+        <PageHeader
+          title={study.title}
+          action={
+            <>
             <WuButton size="sm" variant="secondary" onClick={() => showActionToast('Share session link copied.')}>
               Share session
             </WuButton>
             <WuButton size="sm" variant="secondary" onClick={createSession} Icon={<span className="wm-add" />}>
               Create session
             </WuButton>
-          </div>
+            </>
+          }
+        />
+        <div className="mb-5">
+          <StudyWorkspaceTabs studyId={study.id} activeTab="sessions" />
         </div>
-      </header>
+      </div>
 
-      <div className="grid min-h-[calc(100vh-154px)] grid-cols-1 xl:grid-cols-[300px_minmax(0,1fr)_390px]">
+      <div className="grid min-h-[calc(100vh-194px)] grid-cols-1 border-t border-gray-200 xl:grid-cols-[300px_minmax(0,1fr)_390px]">
         <SessionNavigator
           sessions={sessions}
           activeSessionId={activeSession.id}

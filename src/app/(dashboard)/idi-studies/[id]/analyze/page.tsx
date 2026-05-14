@@ -24,7 +24,6 @@ export default function StudyAnalyzePage() {
         <EmptyState
           icon="wm-error-outline"
           title="Analyze workspace not found"
-          description="This study does not exist or has been removed from the prototype workspace."
           action={<Link href="/idi-studies" className="text-sm font-medium text-blue-600 hover:underline">Back to IDI Studies</Link>}
         />
       </div>
@@ -39,7 +38,6 @@ export default function StudyAnalyzePage() {
 
       <div className="mb-5">
         <h1 className="text-2xl font-semibold text-gray-950">{study.title}</h1>
-        <p className="mt-1 text-sm text-gray-500">Review emerging highlights and observations from moderated sessions.</p>
       </div>
 
       <div className="mb-5">
