@@ -15,6 +15,11 @@ const WuSidebarItem = dynamic(
 
 const NAV_ITEMS = [
   {
+    label: 'IDI Studies',
+    href: '/idi-studies',
+    icon: <span className="wm-record-voice-over" />,
+  },
+  {
     label: 'Projects',
     href: '/projects',
     icon: <span className="wm-folder-data" />,

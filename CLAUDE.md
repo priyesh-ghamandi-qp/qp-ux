@@ -64,6 +64,90 @@ src/
 - Use modals for confirmations ("Are you sure?") and inline forms
 - Keep interactions self-contained — a prototype user should never hit a dead end
 
+## Design Consistency Rules
+
+- Reuse existing layout patterns before creating new ones
+- Reuse spacing, card styles, filters, tabs, and table patterns from existing QuestionPro UX screens
+- Do not create new visual paradigms unless explicitly required
+- Avoid over-designed AI interfaces with glowing gradients, chat bubbles everywhere, or futuristic styling
+- Keep the experience enterprise-grade, clean, and operational
+- Prefer density and clarity over excessive whitespace
+- Keep action placement consistent across all screens
+
+## Navigation & Flow Rules
+
+- Every major entity must support:
+  - list view
+  - detail view
+  - creation flow
+  - edit flow
+- All flows must support backward navigation
+- Preserve user progress in multi-step flows
+- Step-based flows must show:
+  - current step
+  - completed steps
+  - remaining steps
+- Never trap users inside modals with no exit path
+- Use drawers for lightweight editing
+- Use full pages for complex workflows
+
+## AI UX Rules
+
+- AI should feel assistive, not autonomous
+- Never present AI-generated content as final truth
+- Always provide editability for AI-generated outputs
+- AI outputs must reference supporting evidence where applicable
+- Avoid anthropomorphizing the AI excessively
+- Do not use conversational chat interfaces unless explicitly required
+- AI configuration should use progressive disclosure
+- Hide advanced AI settings by default
+
+## State Coverage Rules
+
+Every screen must account for:
+- loading state
+- empty state
+- populated state
+- error state
+- success feedback
+- long content overflow
+- missing optional data
+
+Lists should support:
+- search
+- filtering
+- sorting
+- pagination or infinite scroll
+
+## Realism Rules
+
+- Screens should feel like a real enterprise SaaS product with realistic complexity
+- Include realistic interview titles, participant names, companies, themes, and quotes
+- Avoid placeholder lorem ipsum
+- Include realistic timestamps, statuses, and workflow progress
+- Use believable qualitative research terminology
+
+## Component Rules
+
+- Do not prematurely abstract components
+- Create reusable components only after repeated usage patterns emerge
+- Keep feature-specific logic inside feature folders
+- Avoid deeply nested component structures
+- Prefer readability over over-engineering
+
+## Prototype Expectations
+
+This is a UX prototype, but it should feel operational.
+
+Users should be able to:
+- navigate between screens
+- complete core workflows
+- trigger meaningful interactions
+- understand system behavior
+- explore realistic data
+
+Avoid static mockups disguised as applications.
+
 
 ## UI Library
 
@@ -107,3 +191,18 @@ Copy this pattern for new features. Replace `Project` with the new entity.
 - Ensure all screens, flows, and terminology are consistent with `PRD.md`
 - Do not invent new concepts, fields, or workflows unless explicitly asked
 - If something seems missing or unclear, call it out instead of making assumptions
+
+
+## Build Priority
+
+Always build features in this order:
+
+1. Study list page
+2. Study creation flow
+3. Study detail page
+4. Session room
+5. Participant management
+6. Insights experience
+7. Stakeholder experience layer
+
+Do not jump ahead to analytics dashboards before core workflows exist.
